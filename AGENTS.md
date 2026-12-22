@@ -34,3 +34,9 @@ Public repository of useful 3D models, mostly OpenSCAD (`.scad`). Other formats 
 - Adding a model: create `models/<model-name>/`, add the source and a `README.md`; add a `LICENSE` only if deviating from the default.
 - Keep the root `README.md` index of models up to date when adding or removing a model.
 - Commit messages follow Conventional Commits, e.g. `feat(cable-clip): add initial model`, `fix(cable-clip): correct clip thickness`, `docs: update readme`.
+
+## Tooling
+
+- OpenSCAD is installed via the system package manager (e.g. `dnf install openscad`) or Flatpak (`org.openscad.OpenSCAD`); mise cannot manage it (not in the mise registry). `scripts/openscad.sh` finds and runs it: `$OPENSCAD` if set, else `openscad` in PATH, else the Flatpak app.
+- `mise.toml` only defines tasks; their logic lives in `scripts/`. `mise run export [model]` (`scripts/export.sh`) renders `models/<name>/<name>.scad` to `build/<name>.stl` (all models if no model is given; folder name or path like `models/<name>/`). `build/` is gitignored.
+- The main source file of a model MUST be named after its folder for the task to find it.

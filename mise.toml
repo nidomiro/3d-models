@@ -1,0 +1,7 @@
+# OpenSCAD itself is NOT managed by mise (not in the registry); install it via your
+# system package manager or Flatpak. scripts/openscad.sh finds it.
+
+[tasks.export]
+description = "Export models/<name>/<name>.scad to build/<name>.stl (all models if no name given)"
+usage = 'arg "[model]" help="Model folder name or path; all models if omitted"'
+run = 'scripts/export.sh ${usage_model:-}'
